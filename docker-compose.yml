@@ -1,0 +1,12 @@
+version: "3.9"
+
+services:
+  cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cli-app
+    stdin_open: true
+    tty: true
+    volumes:
+      - .:/app

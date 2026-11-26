@@ -1,20 +1,21 @@
 {
-  "name": "my-dev-configs",
-  "module": "index.ts",
-  "type": "module",
-  "scripts": {
-    "build": "rm -rf dist && bun build cli.ts --compile --outfile ./dist/setup && chmod u+x ./dist/setup && cp dist/setup ~/.local/bin && echo 'alias setup=~/.local/bin/setup' >> ~/.bashrc && echo 'CLI IS ALREADY TO USE, RUN > setup'"
-  },
-  "devDependencies": {
-    "@types/bun": "latest",
-    "@types/cli-progress": "^3.11.6",
-    "@types/inquirer": "^9.0.7"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0"
-  },
-  "dependencies": {
-    "cli-progress": "^3.12.0",
-    "inquirer": "^12.2.0"
-  }
+	"name": "my-dev-configs",
+	"module": "index.ts",
+	"type": "module",
+	"scripts": {
+		"bin": "rm -rf dist && bun build cli.ts --compile --outfile ./dist/setup && chmod u+x ./dist/setup",
+		"up": "docker compose up -d --build ; docker exec -it cli-app bash"
+	},
+	"devDependencies": {
+		"@types/bun": "latest",
+		"@types/cli-progress": "^3.11.6",
+		"@types/inquirer": "^9.0.7"
+	},
+	"peerDependencies": {
+		"typescript": "^5.0.0"
+	},
+	"dependencies": {
+		"cli-progress": "^3.12.0",
+		"inquirer": "^12.2.0"
+	}
 }
